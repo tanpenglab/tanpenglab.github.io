@@ -1,4 +1,3 @@
-
 ---
 layout: default
 title: Publications
@@ -52,22 +51,33 @@ permalink: /publications/
     </div>
 
     {% comment %}
-    Merge research articles and reviews.
-    Publications without dates appear first.
-    Publications with dates are sorted in reverse chronological order.
+    Merge publications and reviews.
+    Undated, In Press and In Revision articles appear first.
+    Dated publications are sorted in reverse chronological order.
     {% endcomment %}
 
     {% assign all_publications = site.data.publications | concat: site.data.reviews %}
 
-    {% assign undated_publications = all_publications | where_exp: "item", "item.date == nil" %}
+    {% assign undated_publications = "" | split: "" %}
+    {% assign dated_publications = "" | split: "" %}
 
-    {% assign empty_date_publications = all_publications | where_exp: "item", "item.date == empty" %}
+    {% for item in all_publications %}
 
-    {% assign undated_publications = undated_publications | concat: empty_date_publications %}
+        {% assign current_date = item.date | default: "" | strip %}
 
-    {% assign dated_publications = all_publications | where_exp: "item", "item.date != nil" %}
+        {% assign is_undated = false %}
 
-    {% assign dated_publications = dated_publications | where_exp: "item", "item.date != empty" %}
+        {% if current_date == "" or current_date == "In Press" or current_date == "In Revision" %}
+            {% assign is_undated = true %}
+        {% endif %}
+
+        {% if is_undated %}
+            {% assign undated_publications = undated_publications | push: item %}
+        {% else %}
+            {% assign dated_publications = dated_publications | push: item %}
+        {% endif %}
+
+    {% endfor %}
 
     {% assign dated_publications = dated_publications | sort: "date" | reverse %}
 
@@ -110,17 +120,15 @@ permalink: /publications/
 
             {% if item.images %}
 
-                {% assign article_image_index_num = article_image_count %}
-
                 {% assign hide_this_image = false %}
 
                 {% if item.journal == 'Nucleic Acids Research' or item.journal == 'Advanced Biology' %}
                     {% assign hide_this_image = true %}
                 {% endif %}
 
-                {% if article_image_index_num < 3 and hide_this_image == false %}
+                {% if article_image_count < 3 and hide_this_image == false %}
 
-                <div class="pub-gallery pub-gallery--show{% if article_image_index_num == 0 %} pub-gallery--featured{% endif %}">
+                <div class="pub-gallery pub-gallery--show{% if article_image_count == 0 %} pub-gallery--featured{% endif %}">
                     {% for img in item.images %}
                     <img src="{{ img | relative_url }}"
                          alt="{{ item.title }} figure {{ forloop.index }}">
@@ -140,3 +148,4 @@ permalink: /publications/
     </div>
 
 </section>
+</Code
