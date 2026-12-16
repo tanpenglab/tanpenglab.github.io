@@ -1,4 +1,9 @@
-- journal: Cell
+- journal: Journal of Cell Biology
+  date: In Press
+  title: Toward Programmable Immunity via Optogenetic Control of Immune Cells and Therapeutic Bacteria
+  url: '#'
+  authors:Hongqian Zhang1, Chen Wang1, Danni Zhu, Yangcan Wu, Xiaoqing Wei, Jiawei Luo, Shuang Huang, Shuwen Cheng, Xingyu Liu, Haomin Li, Wanqiu Li<sup>*</sup>, </b>Peng Tan</b><sup>*</sup>, Lian He<sup>*</sup>
+  - journal: Cell
   date: In Revision
   title: Spatially resolved single-cell atlas of transcriptome and translatome in the adult mouse
   url: '#'
