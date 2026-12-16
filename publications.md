@@ -52,16 +52,24 @@ permalink: /publications/
     </div>
 
     {% comment %}
-    Merge research articles and reviews into one collection.
+    Merge research articles and reviews.
     Publications without dates appear first.
     Publications with dates are sorted in reverse chronological order.
     {% endcomment %}
 
     {% assign all_publications = site.data.publications | concat: site.data.reviews %}
 
-    {% assign undated_publications = all_publications | where_exp: "item", "item.date == nil or item.date == ''" %}
+    {% assign undated_publications = all_publications | where_exp: "item", "item.date == nil" %}
 
-    {% assign dated_publications = all_publications | where_exp: "item", "item.date != nil and item.date != ''" | sort: "date" | reverse %}
+    {% assign empty_date_publications = all_publications | where_exp: "item", "item.date == empty" %}
+
+    {% assign undated_publications = undated_publications | concat: empty_date_publications %}
+
+    {% assign dated_publications = all_publications | where_exp: "item", "item.date != nil" %}
+
+    {% assign dated_publications = dated_publications | where_exp: "item", "item.date != empty" %}
+
+    {% assign dated_publications = dated_publications | sort: "date" | reverse %}
 
     {% assign sorted_publications = undated_publications | concat: dated_publications %}
 
@@ -75,6 +83,7 @@ permalink: /publications/
 
             <div class="pub-meta">
                 <span class="pub-journal">{{ item.journal }}</span>
+
                 {% if item.date %}
                 <span>•</span>
                 <span class="pub-date">{{ item.date }}</span>
@@ -82,7 +91,7 @@ permalink: /publications/
             </div>
 
             <div class="pub-title">
-                {% if item.url == '#' or item.url == nil or item.url == '' %}
+                {% if item.url == '#' or item.url == nil or item.url == empty %}
                     {{ item.title }}
                 {% else %}
                     <a href="{{ item.url }}"
@@ -93,7 +102,7 @@ permalink: /publications/
                 {% endif %}
             </div>
 
-            <div>{{ item.authors | raw }}</div>
+            <div>{{ item.authors }}</div>
 
             {% if item.note %}
             <div class="note">{{ item.note }}</div>
@@ -101,11 +110,7 @@ permalink: /publications/
 
             {% if item.images %}
 
-                {% capture article_image_index %}
-                    {% increment article_image_count %}
-                {% endcapture %}
-
-                {% assign article_image_index_num = article_image_index | plus: 0 %}
+                {% assign article_image_index_num = article_image_count %}
 
                 {% assign hide_this_image = false %}
 
@@ -113,7 +118,7 @@ permalink: /publications/
                     {% assign hide_this_image = true %}
                 {% endif %}
 
-                {% if article_image_index_num < 4 and hide_this_image == false %}
+                {% if article_image_index_num < 3 and hide_this_image == false %}
 
                 <div class="pub-gallery pub-gallery--show{% if article_image_index_num == 0 %} pub-gallery--featured{% endif %}">
                     {% for img in item.images %}
@@ -123,6 +128,8 @@ permalink: /publications/
                 </div>
 
                 {% endif %}
+
+                {% assign article_image_count = article_image_count | plus: 1 %}
 
             {% endif %}
 
