@@ -20,11 +20,24 @@
   title: Spatial Atlas of the Mouse Central Nervous System at Molecular Resolution
   url: https://www.biorxiv.org/content/10.1101/2022.06.20.496914v1
   authors: Hailing Shi<sup>#</sup>, Yichun He<sup>#</sup>, Yiming Zhou<sup>#</sup>, Jiahao Huang, Kamal Maher, Brandon Wang, Zefang Tang, Shuchen Luo, <b>Peng Tan</b>, Morgan Wu, Zuwan Lin, Jingyi Ren, Yaman Thapa, Xin Tang, Albert Liu, Jia Liu*, Xiao Wang*
+- journal: Physiological Reviews
+  date: July 2022 (Spotlight cover)
+  title: 'Optophysiology: Illuminating cell physiology with optogenetics'
+  url: https://journals.physiology.org/doi/full/10.1152/physrev.00021.2021
+  authors: Peng Tan#, Lian He#, Yun Huang*, Yubin Zhou*
+  images:
+    - https://static.wixstatic.com/media/d8287f_222bed4e79104b008dcd53868db03308~mv2.png
+    - https://static.wixstatic.com/media/d8287f_0b71fb06d7d149c1b452d9f53922d879~mv2.jpg
 - journal: elife
   date: May 2023
   title: Vangl2 suppresses NF-κB signaling and ameliorates sepsis by targeting p65 for NDP52-mediated autophagic degradation
   url: https://www.biorxiv.org/content/10.1101/2023.03.30.534894v1.abstract
   authors: Jiansen Lu, Jiahuan Zhang, Huaji Jiang, Zhiqiang Hu, Lian He, Jianwu Yang, Yingchao Xie, Dan Wu, Hongyu Li, Ke Zeng, <b>Peng Tan</b>, Qingyue Xiao, Zijing Song, Xiaochun Bai*, Xiao Yu*
+- journal: Exploration
+  date: April 2023
+  title: Biomimetic and bioinspired nanotechnology toward cancer vaccines
+  url: https://onlinelibrary.wiley.com/doi/full/10.1002/EXP.20210263
+  authors: ChenChao Feng, Peng Tan, Guangjun Nie*, Motao Zhu*
 - journal: Advanced Science
   date: April 2022 (Cover story)
   title: Identification of a STIM1 Splicing Variant that Promotes Glioblastoma Growth
@@ -91,6 +104,21 @@
   note: '☺ JCI Editor''s Pick Oncology.<br>☺ Featured article by JCI: “Beclin-1 as a neutrophil-specific immune checkpoint”.'
   images:
   - https://static.wixstatic.com/media/d8287f_e73ae1fcaaa6487c9a9213a19675336b~mv2.png
+- journal: Autophagy Regulation of Innate Immunity p167-179
+  date: November 2019
+  title: Autophagy and Viral Infection
+  url: https://link.springer.com/chapter/10.1007/978-981-15-0606-2_5
+  authors: Jingrong Mao, Eena Lin, Lian He, Jiaming Yu, Peng Tan*, Yubin Zhou*
+- journal: Autophagy Regulation of Innate Immunity p58-78
+  date: November 2019
+  title: Autophagy and Immune-Related Diseases
+  url: https://link.springer.com/chapter/10.1007/978-981-15-0606-2_10
+  authors: Peng Tan*, Youqiong Ye*, Jingrong Mao, Lian He
+- journal: Autophagy
+  date: April 2019
+  title: TRIM59 deficiency curtails breast cancer metastasis through SQSTM1-selective autophagic degradation of PDCD10
+  url: https://doi.org/10.1080/15548627.2019.1569951
+  authors: Peng Tan*, Lian He, Yubin Zhou*
 - journal: Oncogene
   date: March 2019
   title: p53-dependent autophagic degradation of TET2 modulates cancer therapeutic resistance
@@ -154,6 +182,12 @@
   title: Optical control of membrane tethering and interorganellar communication at nanoscales
   url: https://pubs.rsc.org/en/content/articlelanding/2017/sc/c7sc01115f
   authors: Lian He<sup>#</sup>, Ji Jing<sup>#</sup>, Lei Zhu<sup>#</sup>, <b>Peng Tan</b>, Guolin Ma, Qian Zhang, Nhung T Nguyen, Junfeng Wang*, Yubin Zhou*, Yun Huang*
+- journal: Trends in Biotechnology
+  date: March 2017
+  title: 'Optogenetic immunomodulation: shedding light on the antitumor immunity'
+  url: https://www.sciencedirect.com/science/article/pii/S0167779916301512
+  authors: Peng Tan, Lian He, Gang Han, Yubin Zhou*
+  note: '#Highlighted in Optics & Photonics News “Cancer Immunotherapy: The Optogenetics Angle”.'
 - journal: Immunity
   date: November 2016
   title: Cross-Regulation of Two Type I Interferon Signaling Pathways in Plasmacytoid Dendritic Cells Controls Anti-malaria Immunity and Host Mortality
@@ -199,3 +233,4 @@
   title: Overexpression of nuclear distribution protein (hNUDC) causes pro-apoptosis and differentiation in Dami megakaryocyte
   url: https://doi.org/10.1111/cpr.12055
   authors: Ying-Ying Xiao, Yuan-Bin Zheng, <b>Peng Tan</b>, Peilin Xu*, Qing Zhang*
+
