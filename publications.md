@@ -4,61 +4,121 @@ title: Publications
 permalink: /publications/
 ---
 
-<div class="publications-page">
+<style>
+.pub-list .pub-gallery {
+    display: none;
+}
 
-  <h1>Publications</h1>
+.pub-list .pub-gallery.pub-gallery--show {
+    display: flex !important;
+    margin-top: 18px;
+}
 
-  {% assign all_publications = site.data.publications %}
+.pub-list .pub-gallery.pub-gallery--featured {
+    display: flex !important;
+    width: 100%;
+    justify-content: center;
+}
 
-  {% for item in all_publications %}
+.pub-list .pub-gallery.pub-gallery--featured img {
+    width: 66.666%;
+    max-width: 66.666%;
+    max-height: none;
+    display: block;
+    margin: 0 auto;
+}
+</style>
 
-    <div class="publication-item" style="margin-bottom: 28px;">
+<section class="section">
 
-      <h3 style="margin-bottom: 6px;">
-        {% if item.url and item.url != '#' %}
-          <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
-            {{ item.title }}
-          </a>
-        {% else %}
-          {{ item.title }}
-        {% endif %}
-      </h3>
-
-      {% if item.authors %}
-        <p class="publication-authors" style="margin-bottom: 5px;">
-          {{ item.authors }}
-        </p>
-      {% endif %}
-
-      <p class="publication-journal" style="margin-bottom: 5px;">
-        <strong>{{ item.journal }}</strong>
-        {% if item.date %}
-          <span> | {{ item.date }}</span>
-        {% endif %}
-      </p>
-
-      {% if item.note %}
-        <p class="publication-note" style="margin-bottom: 5px;">
-          {{ item.note }}
-        </p>
-      {% endif %}
-
-      {% if item.images %}
-        <div class="publication-image" style="margin-top: 10px; margin-bottom: 10px;">
-          {% if item.images contains 'http' %}
-            <img src="{{ item.images }}"
-                 alt="{{ item.title }}"
-                 style="max-width: 100%; height: auto;">
-          {% else %}
-            <img src="{{ item.images | relative_url }}"
-                 alt="{{ item.title }}"
-                 style="max-width: 100%; height: auto;">
-          {% endif %}
+    <div class="section-head">
+        <div>
+            <p class="eyebrow">PUBLICATIONS</p>
+            <div class="scholar-row" style="margin: 8px 0 0 0;">
+                <a href="https://scholar.google.com/citations?user=i6kV0H8AAAAJ&hl=en&oi=ao"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <img src="{{ site.data.site.publications_scholar_image }}"
+                         alt="Google Scholar">
+                </a>
+            </div>
+            <p style="margin: 12px 0 0 0;">
+                # denotes co-first authors; * denotes corresponding authors
+            </p>
         </div>
-      {% endif %}
+    </div>
+
+    {% comment %}
+    Display publications strictly in the original order
+    defined in _data/publications.yml.
+    No merging, filtering, or automatic sorting.
+    {% endcomment %}
+
+    {% assign all_publications = site.data.publications %}
+
+    <div class="pub-list">
+
+        {% assign article_image_count = 0 %}
+
+        {% for item in all_publications %}
+
+        <article class="pub-item">
+
+            <div class="pub-meta">
+                <span class="pub-journal">{{ item.journal }}</span>
+                {% if item.date %}
+                <span>•</span>
+                <span class="pub-date">{{ item.date }}</span>
+                {% endif %}
+            </div>
+
+            <div class="pub-title">
+                {% if item.url == '#' or item.url == nil or item.url == empty %}
+                    {{ item.title }}
+                {% else %}
+                    <a href="{{ item.url }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        {{ item.title }}
+                    </a>
+                {% endif %}
+            </div>
+
+            <div>{{ item.authors }}</div>
+
+            {% if item.note %}
+            <div class="note">{{ item.note }}</div>
+            {% endif %}
+
+            {% if item.images %}
+
+                {% assign article_image_index_num = article_image_count %}
+
+                {% assign hide_this_image = false %}
+
+                {% if item.journal == 'Nucleic Acids Research' or item.journal == 'Advanced Biology' %}
+                    {% assign hide_this_image = true %}
+                {% endif %}
+
+                {% if article_image_index_num < 3 and hide_this_image == false %}
+
+                <div class="pub-gallery pub-gallery--show{% if article_image_index_num == 0 %} pub-gallery--featured{% endif %}">
+                    {% for img in item.images %}
+                    <img src="{{ img | relative_url }}"
+                         alt="{{ item.title }} figure {{ forloop.index }}">
+                    {% endfor %}
+                </div>
+
+                {% endif %}
+
+                {% assign article_image_count = article_image_count | plus: 1 %}
+
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
 
     </div>
 
-  {% endfor %}
-
-</div>
+</section>
